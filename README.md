@@ -52,7 +52,7 @@ No se requieren instalaciones adicionales.
 
 Clona el repositorio:
 
-git clone https://github.com/tu-usuario/Proyecto-Colegio-San-Jose.git
+git clone https://github.com/EdwinJGuevara/Proyecto-Colegio-San-Jose.git
 cd Proyecto-Colegio-San-Jose
 
 ✅ Configuración de Base de Datos
