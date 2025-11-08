@@ -1,0 +1,57 @@
+﻿@model IEnumerable<dynamic>
+
+@{
+    ViewData["Title"] = "Promedio de Notas por Alumno";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Alumno</th>
+            <th>Promedio</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Alumno</td>
+                <td>@String.Format("{0:N2}", item.Promedio)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<hr />
+<h3>Gráfica de Promedios</h3>
+<canvas id="graficaPromedios" width="800" height="400"></canvas>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const labels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(m => m.Alumno)));
+        const data = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(m => m.Promedio)));
+
+        new Chart(document.getElementById('graficaPromedios'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Promedio de Notas',
+                    data: data,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 10
+                    }
+                }
+            }
+        });
+    </script>
+}
